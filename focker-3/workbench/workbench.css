@@ -1,0 +1,661 @@
+/* Shared project header and editor controls. */
+:root {
+  --plan-blue: #215bd3;
+  --plan-light: #eff5ff;
+}
+[hidden] {
+  display: none !important;
+}
+.top {
+  padding: 8px max(4vw, calc((100vw - 1250px) / 2 + 4vw));
+  min-height: 60px;
+  align-items: center;
+  gap: 12px;
+}
+.brand {
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.project-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-direction: row;
+}
+.project-head h1 {
+  font-size: 18px;
+  letter-spacing: -0.035em;
+}
+.slash {
+  color: #b2b2b2;
+  font-size: 22px;
+  font-weight: 350;
+}
+.topright {
+  margin-left: auto;
+  max-width: none;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+.topright button {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.topright .demo {
+  display: none;
+}
+.help-short {
+  display: none;
+}
+#help {
+  padding: 0 0 0 6px;
+}
+.working .wrap {
+  padding-top: 0;
+}
+.tabs {
+  gap: 28px;
+}
+.tabs button {
+  font-size: 15px;
+  padding: 12px 0;
+}
+:is(#lab, #factory) .section-top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin: 18px 0 15px;
+  gap: 8px;
+}
+:is(#lab, #factory) .section-top h2 {
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.035em;
+}
+#lab .previewbar {
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 12px;
+}
+.editor-meta {
+  min-height: 0;
+}
+.wb-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+#lab .previewbar .choice .control {
+  min-height: 36px;
+  line-height: 1.2;
+  font-size: 14px;
+  padding: 7px 12px;
+  color: #525252;
+}
+#lab .previewbar .choice .control[aria-pressed='true'] {
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0002;
+  border-radius: 8px;
+  font-weight: 600;
+}
+#compare {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  min-height: 44px;
+  margin-left: auto;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+#compare svg {
+  margin-right: 7px;
+}
+#compare span {
+  margin: 0 0 0 0.25em;
+  font-size: inherit;
+}
+.edit-jump {
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 550;
+}
+#open-plan,
+.to-plan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 570;
+  letter-spacing: -0.015em;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+#open-plan {
+  color: var(--ink);
+  padding: 6px 10px;
+}
+#plan-count {
+  min-width: 22px;
+  font-size: 12px;
+  background: var(--plan-blue);
+  color: white;
+  border-radius: 20px;
+  line-height: 22px;
+  padding-inline: 5px;
+}
+.to-plan {
+  box-shadow: inset 0 0 0 1px #d6d6d6;
+  background: white;
+  padding: 0 15px;
+}
+.to-plan.saved {
+  color: var(--plan-blue);
+  box-shadow: inset 0 0 0 1px #c7d9f9;
+}
+.inspector-actions .to-plan {
+  display: none;
+}
+#factory .factory {
+  max-width: 750px;
+}
+#factory #factory-body .kicker {
+  margin: 0 0 12px;
+}
+#factory #factory-body h2 {
+  font-size: clamp(24px, 3vw, 34px);
+}
+#factory-body:has(#task) label {
+  margin-top: 18px;
+}
+#factory-body .criteria {
+  margin: 18px 0;
+  gap: 2px;
+}
+#factory-body .criteria li {
+  margin-bottom: 3px;
+}
+#factory-body textarea {
+  min-height: 114px;
+}
+#guidance {
+  padding-block: 12px;
+  margin-bottom: 24px;
+}
+body:has(#project-plan[open]) {
+  overflow: hidden;
+}
+#project-plan {
+  padding: 0 26px 22px;
+  border: none;
+  width: min(510px, 95vw);
+  max-width: none;
+  max-height: 90vh;
+  max-height: 90dvh;
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: 0 22px 85px #10192628;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+}
+#project-plan::backdrop {
+  background: rgb(22 25 29/0.33);
+}
+.plan-head {
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 3px;
+}
+.plan-head h2 {
+  font-size: 24px;
+  letter-spacing: -0.045em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+.plan-head h2 svg {
+  width: 26px;
+  height: 26px;
+}
+#close-plan {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #444;
+  margin-right: -9px;
+  border-radius: 50%;
+}
+#project-plan button:focus-visible,
+#project-plan select:focus-visible {
+  outline: 2px solid var(--plan-blue);
+  outline-offset: 1px;
+}
+#project-plan .plan-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+#plan-edit label {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 560;
+}
+#plan-edit textarea,
+#plan-edit input,
+#plan-edit select {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  border: 1px solid #cfcfcf;
+  border-radius: 9px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  background: white;
+  color: var(--ink);
+  padding: 9px 10px;
+  margin: 6px 0 0;
+}
+#plan-edit input {
+  appearance: none;
+  text-align: left;
+}
+#plan-edit textarea {
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 112px;
+}
+#plan-edit :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--plan-blue);
+  outline-offset: 0;
+  border-color: transparent;
+}
+.plan-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.plan-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 20px 0;
+  color: #1844a3;
+  background: var(--plan-light);
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.plan-slot strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+.plan-slot.invalid,
+.plan-warning,
+#plan-error:not(:empty) {
+  color: #952b21;
+  background: #fff1ee;
+  padding: 12px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.plan-warning,
+#plan-error:not(:empty) {
+  margin: 14px 0 0;
+}
+#plan-error:empty {
+  margin: 0;
+}
+.plan-actions {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  justify-content: space-between;
+  margin: 18px 0 0;
+}
+.plan-actions button {
+  font-size: 15px;
+  padding: 12px 15px;
+  min-height: 48px;
+}
+.plan-actions .primary {
+  flex: 1;
+}
+.plan-actions .primary:disabled {
+  opacity: 0.5;
+}
+.plan-empty {
+  padding: 20px 0 14px;
+}
+.plan-empty h3 {
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+.plan-empty p {
+  margin: 0;
+  color: var(--muted);
+}
+.plan-item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px 0 5px;
+  margin-left: -7px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 74px;
+}
+.plan-item .plan-origin {
+  font-size: 13px;
+  color: var(--muted);
+}
+.plan-item p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.plan-item .plan-copy {
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  font-weight: 540;
+  margin: 5px 0 9px;
+  white-space: pre-line;
+}
+.plan-deadline,
+.plan-window {
+  font-size: 14px;
+}
+.plan-window {
+  color: var(--muted);
+}
+.plan-deadline.late {
+  color: #952b21;
+}
+.plan-tools {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin-left: -8px;
+}
+.plan-tools button,
+.plan-link {
+  font-size: 14px;
+  color: var(--plan-blue);
+  padding: 6px 8px;
+  font-weight: 530;
+}
+.plan-local {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin: 12px 0 0;
+}
+.plan-check {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.plan-check input {
+  margin: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--plan-blue);
+  cursor: pointer;
+}
+.plan-item.done .plan-copy {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.plan-item.done .plan-deadline {
+  color: #19664a;
+}
+.plan-item.current .plan-origin {
+  color: var(--plan-blue);
+}
+@media (hover: hover) {
+  #open-plan:hover,
+  .to-plan:hover,
+  #close-plan:hover,
+  .plan-tools button:hover {
+    background: var(--soft);
+  }
+}
+@media (min-width: 821px) and (max-width: 1040px) {
+  #compare span {
+    display: none;
+  }
+  #lab .previewbar {
+    gap: 6px;
+  }
+  #lab .previewbar .choice .control {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 820px) {
+  .top {
+    gap: 8px;
+    min-height: 56px;
+    padding: 6px 5vw;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .brand svg {
+    width: 22px;
+    height: 22px;
+    margin-right: 5px;
+  }
+  .project-head {
+    gap: 8px;
+  }
+  .project-head h1 {
+    font-size: 16px;
+  }
+  .project-head .pill {
+    display: none;
+  }
+  #open-plan {
+    font-size: 14px;
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .topright {
+    gap: 10px;
+  }
+  .topright button {
+    font-size: 14px;
+  }
+  .help-short {
+    display: inline;
+  }
+  #help span:first-child {
+    display: none;
+  }
+  #help {
+    padding: 0;
+  }
+  .tabs {
+    gap: 20px;
+  }
+  .tabs button {
+    font-size: 14px;
+    min-height: 46px;
+    padding: 8px 0;
+  }
+  :is(#lab, #factory) .section-top {
+    margin: 11px 0;
+  }
+  #lab .previewbar {
+    gap: 2px 8px;
+    padding-bottom: 3px;
+  }
+  .to-plan {
+    font-size: 14px;
+    padding-inline: 13px;
+    gap: 6px;
+  }
+  #compare {
+    margin-left: 0;
+    padding-left: 0;
+  }
+  #compare[aria-pressed='true'] {
+    padding-left: 6px;
+  }
+  .edit-jump {
+    margin-left: auto;
+  }
+  .inspector-actions .to-plan {
+    display: flex;
+  }
+  .inspector-actions {
+    align-items: stretch;
+  }
+  #lab .previewbar .choice {
+    flex: 1;
+  }
+  #lab .previewbar .choice .control {
+    flex: 1;
+    font-size: 14px;
+    padding-inline: 8px;
+    white-space: nowrap;
+    min-height: 38px;
+  }
+  #factory-body #run {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  #lab .previewbar .choice {
+    flex: auto;
+  }
+  #lab .previewbar .choice:nth-child(2) {
+    flex-grow: 1.4;
+  }
+  #compare span {
+    display: none;
+  }
+  #project-plan {
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+    max-height: 95dvh;
+    padding: 0 5vw calc(16px + env(safe-area-inset-bottom));
+  }
+  .plan-head {
+    padding: 10px 0 3px;
+  }
+  #project-plan .plan-sub {
+    margin-bottom: 14px;
+  }
+  .plan-fields {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  #plan-edit .plan-fields label:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  #plan-edit select {
+    width: 54%;
+    margin: 0;
+  }
+  .plan-actions button {
+    padding-inline: 10px;
+  }
+  .plan-slot {
+    margin-block: 14px;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .plan-slot strong {
+    font-size: 14px;
+  }
+  .plan-tools button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 374px) {
+  .top {
+    gap: 5px;
+  }
+  .topright {
+    gap: 5px;
+  }
+  .brand svg {
+    display: none;
+  }
+  #open-plan {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #open-plan svg {
+    width: 17px;
+  }
+  .project-head {
+    gap: 5px;
+  }
+  .project-head h1 {
+    font-size: 15px;
+  }
+  #help {
+    font-size: 12px;
+  }
+  #lab .previewbar .choice .control {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  :is(#lab, #factory) .section-top h2 {
+    font-size: 22px;
+  }
+  #lab .section-top .to-plan {
+    padding-inline: 10px;
+  }
+  .plan-actions button {
+    font-size: 14px;
+  }
+  .plan-tools {
+    gap: 0;
+  }
+  .plan-tools button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+}
